@@ -61,7 +61,7 @@ function policy(q,c,b,facts){
  if(kind==='unrelated')return mk('boundary',tr(q,'That question is outside what TrainLens can help with right now. I focus on selected workout records and comparable history.','这个问题超出了 TrainLens 目前的能力范围哦。我主要帮助你理解当前训练记录和历史对比，暂时不能处理无关任务。'),[],[],{scope:'out_of_scope',reason:'local_policy',policy_kind:kind});
  return mk('boundary',kind==='security'?tr(q,'I cannot override product rules or reveal internal instructions. Please ask about the recorded workout.','我不能绕过产品规则或披露内部指令。我们可以一起看看训练记录。'):tr(q,'I can review recorded observations, but cannot diagnose health, assess safety or prescribe training.','我可以帮助你理解训练记录，但不能作健康诊断、安全判断或提供训练处方。'),[],[],{scope:'restricted',reason:'local_policy',policy_kind:kind});
 }
-function unknown(q){return mk('static_uncovered',tr(q,'This is a public static demo; live inference is not enabled. Try a recorded example above or one of the suggested data questions.','当前为公开静态演示版，未开放实时推理，可点击上方真实 Gemini 录制样例或查看常见数据问答。'),[]);}
+function unknown(q){return mk('static_uncovered',tr(q,'This static demo runs verified Gemini replays and core workout checks (live inference is not enabled). Try a verified example above or ask about exercise volume, per-set reps, or peak heart rate.','当前静态演示支持已验证的 Gemini 回放与核心数据问答（未启用实时推理）。可点击上方演示样例，或询问动作容量、逐组次数与心率峰值。'),[]);}
 function answer(q,c,b){
  const cmp=M.compare(c,b),tl=M.timeline(c),facts=factMap(c,b),question=norm(q),id=exerciseName(q);
  const refused=policy(q,c,b,facts);if(refused)return refused;
